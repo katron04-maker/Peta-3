@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Save God's Green Earth: 🌿 Eco Knowledge</title>
+
+<!-- App icon & PWA-lite meta (included) -->
+<link rel="icon" href="https://zestful-beige-gig4xw4udp.edgeone.app/">
+<link rel="apple-touch-icon" href="https://zestful-beige-gig4xw4udp.edgeone.app/">
+<meta name="theme-color" content="#4CAF50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Eco Knowledge">
+
+<style>
+:root{
+  --green:#4CAF50;
+  --dark:#123;
+  --light-bg:#fcfff8;
+  --card-bg:#A8E6CF;
+  --hover-bg:#f3fff3;
+  --blue-accent: rgba(30,144,255,0.55);
+}
+
+/* layout & typography */
+*{box-sizing:border-box}
+body { font-family: Arial, sans-serif; margin:0; padding:0; line-height:1.55; color:var(--dark); background:var(--light-bg); -webkit-text-size-adjust:100%; }
+header {
+  background:var(--green);
+  color:white;
+  padding:10px 8px;
+  text-align:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  position:sticky;
+  top:0;
+  z-index:60;
+  border-bottom: 4px solid var(--blue-accent);
+}
+nav { display:flex; justify-content:center; gap:6px; overflow-x:auto; white-space:nowrap; margin-top:6px; -webkit-overflow-scrolling:touch; }
+
+/* SMALLER NAV BUTTONS - adjusted sizes */
+.nav-btn {
+  flex:0 0 auto;
+  color:white;
+  background:transparent;
+  border:none;
+  padding:6px 8px;          /* smaller padding */
+  font-weight:700;
+  font-size:0.88rem;       /* smaller font */
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color: rgba(255,255,255,0.12);
+}
+
+/* cartoony nav buttons (also slightly reduced padding) */
+.nav-btn.cartoon {
+  font-family: "Comic Sans MS", "Comic Neue", "Segoe Print", "Marker Felt", "Chalkboard", sans-serif;
+  transform: skewX(-6deg);
+  letter-spacing: 0.5px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.18), -1px -1px 0 rgba(255,255,255,0.06);
+  padding:6px 10px;        /* smaller */
+  background: rgba(255,255,255,0.04);
+  border-radius:8px;
+}
+.nav-btn:active { transform:translateY(1px); opacity:.95; }
+
+main { padding:14px; max-width:980px; margin:auto; min-height:60vh; overflow-x:hidden; word-wrap:break-word; }
+footer {
+  background:#2E7D32;
+  color:white;
+  text-align:center;
+  padding:12px;
+  margin-top:18px;
+  font-size:.88rem;
+  border-top: 4px solid var(--blue-accent);
+}
+.footer-credits.cartoon {
+  display:inline-block;
+  font-family: "Comic Sans MS", "Comic Neue", "Segoe Print", "Marker Felt", "Chalkboard", sans-serif;
+  transform: skewX(-4deg);
+  letter-spacing:0.5px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.18);
+  padding:6px 10px;
+  border-radius:8px;
+  background: rgba(255,255,255,0.03);
+}
+
+/* grid/cards */
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+
+/* CARDS: thicker black outline */
+.card {
+  background:var(--card-bg);
+  padding:16px;
+  text-align:center;
+  border-radius:8px;
+  transition: transform .25s, box-shadow .25s;
+  border: 3px solid rgba(0,0,0,0.85);
+}
+.card:hover { transform:scale(1.03); box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+
+/* details: green left accent + thicker black outline */
+details {
+  background:#f6fff6;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border: 2.5px solid rgba(0,0,0,0.85);
+  border-left: 8px solid #bde9b7;
+}
+summary { font-weight:700; cursor:pointer; outline:none; }
+
+/* images framed: black outer + inner green border */
+.img-frame {
+  display:block;
+  width:100%;
+  border:4px solid rgba(0,0,0,0.95);
+  padding:6px;
+  border-radius:10px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  margin-bottom:12px;
+}
+.img-frame img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:6px;
+  border:5px solid var(--green);
+  box-sizing: border-box;
+}
+.img-frame-small{
+  display:block;
+  width:100%;
+  border:3px solid rgba(0,0,0,0.95);
+  padding:5px;
+  border-radius:8px;
+  background:#fff;
+  margin-bottom:8px;
+}
+.img-frame-small img{
+  width:100%;
+  height:auto;
+  border-radius:6px;
+  border:4px solid var(--green);
+}
+
+/* buttons & quiz */
+button { padding:10px 14px; background:var(--green); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:700; touch-action:manipulation; }
+button[disabled] { opacity:.5; cursor:not-allowed; }
+.quiz-btns button { width:100%; text-align:left; padding:14px; background:#fff; border:1px solid #e6efe6; border-radius:8px; margin-bottom:10px; cursor:pointer; font-size:1.05rem; color:var(--dark); transition: background .18s; touch-action:manipulation; -webkit-tap-highlight-color: rgba(0,0,0,0.06); }
+.quiz-btns button:hover { background:var(--hover-bg); }
+.quiz-btns button:active { transform:translateY(1px); }
+.quiz-btns button:disabled { opacity:0.6; cursor:not-allowed; }
+
+#feedback { margin-top:12px; font-weight:700; min-height:1.4em; }
+#progress { font-weight:700; margin-top:8px; }
+
+.cartoon-title {
+  font-family: "Comic Sans MS", "Comic Neue", "Segoe Print", "Marker Felt", "Chalkboard", sans-serif;
+  letter-spacing: 1px;
+  font-size:1.35rem;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.18), 0 2px 0 rgba(30,144,255,0.12);
+  display:inline-block;
+  transform: skewX(-4deg);
+  padding:6px 10px;
+  border-radius:8px;
+  background: rgba(255,255,255,0.03);
+}
+
+/* Before/After layout */
+.before-after {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-top:18px;
+}
+.before-after .col { flex:1; }
+.before-after h3 { font-size:1.05rem; margin:6px 0; font-weight:900; text-transform:uppercase; letter-spacing:1px; }
+
+/* hide/show pages */
+.hidden { display:none; }
+
+/* STAR popup (keeps top star behavior) */
+.star-popup { position:fixed; left:50%; top:26%; transform:translate(-50%,-50%) scale(0); font-size:3.2rem; pointer-events:none; opacity:0; z-index:9999; transition: transform .28s ease-out, opacity .28s ease-out; text-align:center; }
+.star-popup.bounce { animation: bounce 0.8s ease-out forwards; }
+@keyframes bounce { 0% {transform:translate(-50%,-50%) scale(0);} 50% {transform:translate(-50%,-62%) scale(1.4);} 70% {transform:translate(-50%,-56%) scale(1);} 100% {transform:translate(-50%,-50%) scale(1);} }
+
+/* WARNING popup (bottom center, slide/pop) */
+.warning-popup {
+  position:fixed;
+  left:50%;
+  bottom:6%;
+  transform:translateX(-50%) translateY(18px);
+  opacity:0;
+  z-index:99999;
+  background: rgba(255,255,255,0.98);
+  color:#c62828;
+  padding:10px 14px;
+  border-radius:10px;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.18);
+  font-weight:700;
+  pointer-events:none;
+  transition: transform .28s ease-out, opacity .28s ease-out;
+  display:inline-block;
+  min-width:200px;
+  text-align:center;
+  border: 2px solid rgba(0,0,0,0.85);
+}
+.warning-popup.show {
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
+  animation: popIn .6s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes popIn {
+  0% { transform:translateX(-50%) translateY(18px) scale(.96); opacity:0; }
+  60% { transform:translateX(-50%) translateY(-6px) scale(1.04); opacity:1; }
+  100% { transform:translateX(-50%) translateY(0) scale(1); opacity:1; }
+}
+
+@media(max-width:920px){
+  .grid { grid-template-columns:1fr; }
+  .before-after { flex-direction:column; }
+}
+@media(max-width:720px){
+  main { padding:12px; }
+  .star-popup{font-size:2.4rem;}
+  .warning-popup { bottom:4%; left:50%; min-width:160px; padding:8px 10px; }
+  .quiz-btns button { font-size:1rem; padding:12px; }
+  .nav-btn { font-size:0.82rem; padding:6px 8px; } /* slightly smaller on very small screens */
+  .nav-btn.cartoon { padding:6px 8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="cartoon-title">Save God's Green Earth: 🌿 Eco Knowledge</h1>
+  <nav aria-label="Main navigation">
+    <button class="nav-btn cartoon" id="nav-home" aria-controls="home">Home</button>
+    <button class="nav-btn cartoon" id="nav-about" aria-controls="about">About</button>
+    <button class="nav-btn cartoon" id="nav-reviewer" aria-controls="reviewer">Reviewer</button>
+    <button class="nav-btn cartoon" id="nav-resources" aria-controls="resources">Resources</button>
+    <button class="nav-btn cartoon" id="nav-quiz" aria-controls="quiz">Quiz</button>
+  </nav>
+</header>
+
+<!-- Floating star (top) -->
+<div id="star" class="star-popup" aria-hidden="true">⭐</div>
+<!-- WARNING moved to bottom center -->
+<div id="warningPopup" class="warning-popup" aria-hidden="true">You can't do this action right now! You are in a quiz!</div>
+
+<main id="app">
+  <!-- HOME -->
+  <section id="home" class="page">
+    <!-- hero image top replaced with Shutterstock thumbnail provided -->
+    <div class="img-frame" aria-hidden="false">
+      <img src="https://www.shutterstock.com/shutterstock/videos/3431590251/thumb/1.jpg?ip=x480" alt="Hero — trees and environment">
+    </div>
+
+    <h2>Welcome to Save God's Green Earth: 🌿 Eco Knowledge</h2>
+
+    <p><strong>Eco Action</strong> means making choices that protect our environment. Small daily actions — recycling, conserving water, saving energy — add up to a big impact.</p>
+
+    <p>
+    This Hub helps you learn simple, practical ways to care for our shared world. It explains what pollution is, why trash and waste are dangerous, and how everyday habits — like using a reusable bottle, properly sorting waste, or joining a clean-up — make a real difference.
+    </p>
+
+    <p>
+      We include short lessons (the Reviewer), resources for deeper help (the Resources page), and a randomized Quiz to check what you remember. The goal is to give students and community members tools that are easy to use so good habits stick.
+    </p>
+
+    <p>
+      Remember: caring for the earth is a team effort. Small actions done by many people add up. Schools, families, and barangay groups can use this site to plan real activities — like composting drives or trash collections — that create visible improvements in your neighborhood.
+    </p>
+
+    <h3 id="what-pollution">What is Pollution / Trash?</h3>
+    <!-- image for pollution context (iStock) -->
+    <div class="img-frame-small" aria-hidden="false">
+      <img src="https://media.istockphoto.com/id/1139651150/photo/lonely-tree-growing-on-the-garbage-dump.jpg?s=612x612&w=0&k=20&c=jnISu8xkSSUPhaWmVIuGHHsq4tMNlp0n9xcwVJAXQsU=" alt="Tree on garbage dump — shows trash and pollution">
+    </div>
+
+    <p>
+      Pollution is anything that adds harmful substances or energy into the environment. Trash is one of the most visible forms — from plastic bottles and wrappers to household waste and chemical runoff. When trash is left in streets, rivers, or fields it harms wildlife, clogs drainage, and can spread disease.
+    </p>
+
+    <p>
+      Not all trash is the same: organic waste like food scraps can rot and produce methane (a greenhouse gas), while plastics can last for decades and break into microplastics that enter soils and waterways. Electronic waste and hazardous materials require special handling to avoid poisoning people or the environment.
+    </p>
+
+    <p>
+      The good news: many solutions are practical. Reducing what we buy, reusing items, sorting recyclables correctly, joining local collection days, and avoiding burning trash all help reduce pollution quickly. Education and small community actions create momentum — and this site is built to help you start.
+    </p>
+
+    <div class="grid" style="margin-top:16px;">
+      <div class="card">💧 Save water — short showers, fix leaks</div>
+      <div class="card">♻️ Recycle correctly — clean & sort</div>
+      <div class="card">🌱 Plant trees — native species</div>
+      <div class="card">🚶‍♀️ Walk or bike short trips</div>
+    </div>
+
+    <!-- big Before Pollution / After Pollution with images -->
+    <div style="margin-top:20px;">
+      <h2 style="font-size:1.2rem; margin-bottom:8px;">Before Pollution  &nbsp;&nbsp;  After Pollution</h2>
+      <div class="before-after">
+        <div class="col">
+          <h3>Before Pollution</h3>
+          <div class="img-frame-small"><img src="https://www.dcmga.com/wp-content/uploads/assets/images/calendar/trees-calendar-image.jpg" alt="Before — trees image"></div>
+        </div>
+        <div class="col">
+          <h3>After Pollution</h3>
+          <div class="img-frame-small"><img src="https://i.guim.co.uk/img/media/793773652a525be7099a25dbfcded46da45f54db/0_377_1121_673/master/1121.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=58da5465987205af235fcfe107714b8b" alt="After — cleaned / restored landscape"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page hidden" aria-hidden="true">
+    <!-- ABOUT top image replaced with Pinterest image requested earlier -->
+    <div class="img-frame" aria-hidden="false">
+      <img src="https://i.pinimg.com/736x/3c/f7/69/3cf7696ebeabef4d4cb99ff9426c6249.jpg" alt="Tree image for About (Pinterest)">
+    </div>
+
+    <h2>About This Website</h2>
+    <p style="font-style:italic; font-size:.95rem; color:#333; margin-top:-6px;">Made by Frinz Kairon B. Manapat | 8 - Quisumbing</p>
+
+    <p>This Eco Knowledge Hub was created to teach students and communities simple, practical ways to care for the environment. It focuses on everyday actions that anyone can do to reduce waste and pollution.</p>
+
+    <p>Who it's for: students, teachers, families, and community leaders who want clear, short lessons and a quick quiz to check understanding. The content is written to be easy to read and apply in real life.</p>
+
+    <p>Why it exists: to spread awareness about pollution, climate change, and resource conservation, and to turn awareness into habit. The site emphasizes small, repeatable actions because those are the ones students can realistically do every day.</p>
+
+    <p>Educational goals: build knowledge (what pollution is), skills (how to separate waste, compost, conserve water), and attitudes (care for community spaces). The materials match common school project requirements: planning, building, testing, and reflecting.</p>
+
+    <p>How to use the Hub: start on Home for an overview, expand Reviewer to study mini lessons, explore Resources for deeper guides and credits, then take the Quiz to test learning. Teachers can use the Reviewer as classroom reading and the Quiz for quick assessments.</p>
+
+    <p>Community use: the site is also a guide for local clubs or student councils that want to run eco campaigns (e.g., a school clean-up, a recycling drive). Use the Resources section for printable checklists and local contact points.</p>
+
+    <p><em>As a reflection, I realized that making websites is time consuming and difficult to make, even with support. But we must never learn to give up no matter what.</em></p>
+
+    <!-- Barangay Information block -->
+    <section aria-labelledby="barangay-info" style="background:#fff; padding:12px; border-radius:8px; margin-top:12px; border:3px solid rgba(0,0,0,0.85);">
+      <h3 id="barangay-info">Barangay Information</h3>
+      <p><strong>Barangay Number:</strong> 2</p>
+      <p><strong>Barangay Location:</strong> Sangandaan, Caloocan, Metro Manila</p>
+      <p><strong>Contact Information:</strong> 0977 022 3231</p>
+      <p><strong>Gmail:</strong> barangaydosz1d1.caloocancity@gmail.com</p>
+
+      <p><strong>Captain:</strong> Marlon Aquino</p>
+      <p><strong>Kagawad:</strong> Eliseo "Bon" Dungao, Arlene Angeles, Aries G. Castro</p>
+
+      <p><strong>BHW:</strong> Elisa R. Mendoza, Joshephine D. Tehada, Evangelin De Guzman, Evelyn C. Apostol, Angelyn Mae Gloria</p>
+
+      <p><strong>Tanod:</strong> Ronald J. Gonzales, Manuel L. Montes</p>
+    </section>
+
+    <div class="grid" style="margin-top:14px;">
+      <div class="card">🎯 Learn</div>
+      <div class="card">📚 Explore</div>
+      <div class="card">📝 Test</div>
+      <div class="card">🌎 Act</div>
+    </div>
+  </section>
+
+<!-- STOP: first half ends here. Ask for the second half when ready --><!-- REVIEWER -->
+  <section id="reviewer" class="page hidden" aria-hidden="true">
+    <h2>Reviewer: Mini Eco Lessons</h2>
+
+    <details>
+      <summary>1. What is Pollution?</summary>
+      <p>
+        Pollution happens when harmful substances enter our environment. These substances can be solid trash, liquids, or gases.
+        Pollution damages land, air, and water, making them unsafe for humans and animals.
+        Trash pollution is common in cities where waste is not properly managed.
+        When garbage piles up, it blocks drains and causes flooding.
+        Some pollution cannot be seen, like air pollution, but it still harms our lungs.
+        Learning what pollution is helps us stop it early.
+        Proper waste disposal is one strong solution.
+        Communities working together can reduce pollution faster.
+        Awareness leads to responsibility.
+        Protecting nature starts with understanding the problem.
+      </p>
+    </details>
+
+    <details>
+      <summary>2. Why is Pollution Dangerous?</summary>
+      <p>
+        Pollution causes sickness in people and animals.
+        Dirty water can spread diseases.
+        Air pollution can cause breathing problems.
+        Plastic pollution harms sea animals.
+        Pollution destroys plants and soil.
+        It affects climate and weather.
+        Children and elderly are more vulnerable.
+        Cleaning pollution costs a lot of money.
+        Prevention is better than cleanup.
+        A clean environment supports life.
+      </p>
+    </details>
+
+    <details>
+      <summary>3. What is Eco Action?</summary>
+      <p>
+        Eco Action means helping the environment through daily habits.
+        It includes recycling, saving water, and reducing waste.
+        Small actions matter when many people do them.
+        Eco Action builds responsibility.
+        Schools and barangays can promote Eco Action.
+        It reduces pollution.
+        It saves resources.
+        It protects animals.
+        It improves community health.
+        Everyone can do Eco Action.
+      </p>
+    </details>
+
+    <details>
+      <summary>4. Proper Waste Management</summary>
+      <p>
+        Waste must be separated correctly.
+        Biodegradable waste decomposes naturally.
+        Non-biodegradable waste must be recycled.
+        Hazardous waste needs special handling.
+        Burning trash causes air pollution.
+        Landfills should not overflow.
+        Recycling saves resources.
+        Composting helps soil.
+        Clean surroundings prevent sickness.
+        Discipline keeps areas clean.
+      </p>
+    </details>
+
+    <details>
+      <summary>5. How Can Students Help?</summary>
+      <p>
+        Students can reduce trash.
+        Bring reusable bottles.
+        Avoid single-use plastics.
+        Join clean-up drives.
+        Teach others.
+        Save electricity.
+        Turn off unused lights.
+        Care for school surroundings.
+        Respect nature.
+        Lead by example.
+      </p>
+    </details>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources" class="page hidden" aria-hidden="true">
+    <h2>Resources & Information</h2>
+
+    <p>
+      The information in this website comes from trusted environmental education sources.
+      These resources help explain pollution, recycling, and eco-friendly actions clearly.
+      They are commonly used by students and teachers for research and projects.
+    </p>
+
+    <p>
+      Images are used to help visualize environmental problems and solutions.
+      Visual learning helps readers understand the effects of pollution faster.
+      Credits are given to respect creators and educational platforms.
+    </p>
+
+    <ul>
+      <li>Wikipedia – Environmental topics</li>
+      <li>Unsplash & Freepik – Educational images</li>
+      <li>Local waste & recycling guides</li>
+      <li>Environmental NGOs</li>
+      <li>Your creativity 🌟</li>
+    </ul>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="page hidden" aria-hidden="true">
+    <h2>10-Question Eco Quiz (Randomized)</h2>
+    <p>Multiple choice: A / B / C / D. God bless you! 🙏</p>
+
+    <div id="questionBox"></div>
+    <div class="quiz-btns" id="choices"></div>
+
+    <div id="feedback"></div>
+    <div id="progress"></div>
+
+    <button id="restartQuiz" style="margin-top:12px;">Restart Quiz</button>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-credits cartoon">
+    Credits: Wikipedia • Unsplash • Local waste & recycling guides • Environmental NGOs • Your creativity 🌟
+  </div>
+</footer>
+
+<!-- SOUND EFFECT -->
+<audio id="clickSound" preload="auto">
+  <source src="https://drive.google.com/uc?export=download&id=1xasZU76kkQMjQfKxOBYTbjfZvDa6TU2j" type="audio/mpeg">
+</audio>
+
+<script>
+/* ---------- GLOBAL STATE ---------- */
+const pages = ["home","about","reviewer","resources","quiz"];
+let inQuiz = false;
+let currentQ = 0;
+let score = 0;
+
+/* ---------- SOUND ---------- */
+const clickSound = document.getElementById("clickSound");
+function playClick(){
+  clickSound.currentTime = 0;
+  clickSound.play().catch(()=>{});
+}
+
+/* ---------- NAVIGATION ---------- */
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.add("hidden");
+    p.setAttribute("aria-hidden","true");
+  });
+  const page = document.getElementById(id);
+  page.classList.remove("hidden");
+  page.setAttribute("aria-hidden","false");
+}
+
+function navGuard(target){
+  playClick();
+  if(inQuiz && target !== "quiz"){
+    showWarning();
+    return;
+  }
+  showPage(target);
+}
+
+/* nav buttons */
+document.getElementById("nav-home").onclick=()=>navGuard("home");
+document.getElementById("nav-about").onclick=()=>navGuard("about");
+document.getElementById("nav-reviewer").onclick=()=>navGuard("reviewer");
+document.getElementById("nav-resources").onclick=()=>navGuard("resources");
+document.getElementById("nav-quiz").onclick=()=>{
+  playClick();
+  startQuiz();
+};
+
+/* ---------- WARNING ---------- */
+const warning = document.getElementById("warningPopup");
+function showWarning(){
+  warning.classList.add("show");
+  setTimeout(()=>warning.classList.remove("show"),1800);
+}
+
+/* ---------- QUIZ DATA ---------- */
+const questions = [
+ {q:"What is pollution?",c:["Trash only","Harmful substances in environment","Plants growing","Rain"],a:1},
+ {q:"Which helps the environment?",c:["Burning trash","Throwing waste","Recycling","Wasting water"],a:2},
+ {q:"Plastic harms?",c:["Animals","Trees","Rocks","Clouds"],a:0},
+ {q:"Eco action means?",c:["Helping environment","Doing nothing","Polluting","Ignoring trash"],a:0},
+ {q:"Best waste habit?",c:["Littering","Burning","Sorting trash","Hiding waste"],a:2},
+ {q:"Air pollution affects?",c:["Lungs","Hair","Nails","Teeth"],a:0},
+ {q:"Students can help by?",c:["Throwing trash","Using plastic","Joining cleanups","Ignoring waste"],a:2},
+ {q:"Which is biodegradable?",c:["Plastic","Metal","Food waste","Glass"],a:2},
+ {q:"Why recycle?",c:["Waste time","Save resources","Create trash","Pollute"],a:1},
+ {q:"Clean environment means?",c:["Healthy life","More trash","More sickness","Flooding"],a:0}
+];
+
+/* ---------- QUIZ LOGIC ---------- */
+function startQuiz(){
+  inQuiz = true;
+  score = 0;
+  currentQ = 0;
+  shuffle(questions);
+  showPage("quiz");
+  loadQuestion();
+}
+
+function loadQuestion(){
+  const q = questions[currentQ];
+  document.getElementById("questionBox").innerHTML = "<h3>"+q.q+"</h3>";
+  const choices = document.getElementById("choices");
+  choices.innerHTML = "";
+  q.c.forEach((choice,i)=>{
+    const btn=document.createElement("button");
+    btn.textContent=choice;
+    btn.onclick=()=>selectAnswer(i);
+    choices.appendChild(btn);
+  });
+  document.getElementById("progress").textContent =
+    `Question ${currentQ+1} of ${questions.length}`;
+}
+
+function selectAnswer(i){
+  playClick();
+  const q = questions[currentQ];
+  if(i===q.a){
+    score++;
+    showStar();
+    document.getElementById("feedback").textContent="Correct! ⭐";
+  } else {
+    document.getElementById("feedback").textContent="It's okay! Learn and try again!";
+  }
+  currentQ++;
+  setTimeout(()=>{
+    document.getElementById("feedback").textContent="";
+    if(currentQ<questions.length){
+      loadQuestion();
+    } else {
+      endQuiz();
+    }
+  },900);
+}
+
+function endQuiz(){
+  inQuiz = false;
+  document.getElementById("questionBox").innerHTML =
+    `<h3>You finished the quiz!</h3><p>Your score: ${score} / ${questions.length}</p>`;
+  document.getElementById("choices").innerHTML="";
+  document.getElementById("progress").textContent="";
+}
+
+/* ---------- RESTART FIX ---------- */
+document.getElementById("restartQuiz").onclick=()=>{
+  playClick();
+  startQuiz();
+};
+
+/* ---------- UTIL ---------- */
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+}
+
+const star=document.getElementById("star");
+function showStar(){
+  star.classList.add("bounce");
+  star.style.opacity=1;
+  setTimeout(()=>{
+    star.classList.remove("bounce");
+    star.style.opacity=0;
+  },900);
+}
+
+/* ---------- INIT ---------- */
+showPage("home");
+</script>
+
+</body>
+  </html>
